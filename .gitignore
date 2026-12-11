@@ -9,4 +9,4 @@ venv/
 env/
 .DS_Store
 Thumbs.db
-gunicorn>=22.0
+
