@@ -1,3 +1,4 @@
+import os
 import json
 import logging
 import socket
@@ -11,7 +12,11 @@ from utils import APIError
 log = logging.getLogger(__name__)
 
 # عنوان ثابت لخدمة النموذج المحلية (FastAPI على المنفذ 8000)
-AI_ASSESS_URL = "http://127.0.0.1:8000/assess"
+AI_ASSESS_URL = os.getenv(
+    "AI_ASSESS_URL",
+    "http://127.0.0.1:8000/assess",
+)
+
 
 AI_TIMEOUT_SECONDS = 60
 
