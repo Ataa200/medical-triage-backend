@@ -54,9 +54,9 @@ def create_app():
         supports_credentials=allow_creds,
     )
 
-    from routes import admin, appointments, auth, doctor_panel, doctors, info, symptoms
+    from routes import admin, appointments, auth, doctor_panel, doctors, symptoms
 
-    for module in (auth, symptoms, doctors, appointments, doctor_panel, admin, info):
+    for module in (auth, symptoms, doctors, appointments, doctor_panel, admin):
         app.register_blueprint(module.bp)
 
     @app.get("/api/health")
